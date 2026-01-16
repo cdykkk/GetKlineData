@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  coindata:
+    build: .
+    restart: always
+    depends_on:
+      - redis
+    environment:
+      - REDIS_ADDR=redis:6379
+      - REDIS_PASSWORD=jww528528888
+    volumes:
+      - ./configs:/app/configs
+
+  redis:
+    image: redis:alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:
